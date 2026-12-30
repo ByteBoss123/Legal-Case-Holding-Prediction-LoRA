@@ -197,6 +197,9 @@ json.dump({"data": stats, "results": RES, "bootstrap": boot,
                    "gpu": torch.cuda.get_device_name(0)}},
           open("results/metrics.json", "w"), indent=1, default=float)
 json.dump({n_: p_ for n_, p_ in PRED.items()}, open("results/test_predictions.json", "w"))
+import hashlib
+fingerprint = hashlib.sha256(json.dumps(test, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+json.dump({"source": SRC, "sha256": fingerprint}, open("results/test_manifest.json", "w"), indent=2)
 display(summary)
 print(json.dumps({k: {s: [round(v[s]["diff"], 4), [round(x, 4) for x in v[s]["ci95"]]] for s in v} for k, v in boot.items()}, indent=1))
 !cd results && zip -qr ../results.zip . && ls -la ..

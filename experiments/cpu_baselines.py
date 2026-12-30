@@ -44,6 +44,11 @@ def main():
                                  "tort_subset": lh.paired_bootstrap(gold, preds["tfidf_similarity"], preds["random"], idx=tort)}
     os.makedirs("results_cpu", exist_ok=True)
     json.dump(res, open("results_cpu/metrics_cpu.json", "w"), indent=1)
+    from error_analysis import audit
+    result = audit(test, preds, baseline="random", candidate="tfidf_similarity")
+    result["dataset_source"] = src
+    json.dump(result, open("results_cpu/error_slices.json", "w"), indent=2)
+
     print(json.dumps(res, indent=1))
 
 
